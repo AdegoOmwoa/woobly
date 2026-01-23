@@ -1,0 +1,344 @@
+/* static/style.css */
+/* Tesla-inspired light theme with Gmail-style floating labels */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #000000;
+    line-height: 1.6;
+    font-size: 16px;
+    padding: 48px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    text-align: center;
+    margin-bottom: 56px;
+    color: #000;
+}
+
+a {
+    color: #1a73e8;
+    text-decoration: none;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 24px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Form (Add Page) */
+form {
+    background: #ffffff;
+    padding: 56px 48px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    max-width: 1100px;
+    margin: 0 auto 80px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 40px;
+    margin-bottom: 32px;
+}
+
+.form-floating-group {
+    position: relative;
+    flex: 1 1 300px;
+    min-width: 280px;
+}
+
+.form-floating-group input {
+    width: 100%;
+    padding: 24px 16px 8px;
+    font-size: 17px;
+    font-weight: 500;
+    color: #000;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color 0.22s, box-shadow 0.22s;
+}
+
+.form-floating-group input:focus {
+    outline: none;
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.form-floating-group label {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #5f6368;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-floating-group input:focus + label,
+.form-floating-group input:not(:placeholder-shown) + label {
+    top: 10px;
+    font-size: 12px;
+    color: #1a73e8;
+    transform: translateY(0);
+    background: white;
+    padding: 0 6px;
+}
+
+button {
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 16px 48px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    display: block;
+    margin: 32px auto 0;
+}
+
+button:hover {
+    background: #111111;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+/* Display Page Table */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 16px;
+    margin: 32px 0;
+}
+
+thead th {
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 12px 20px;
+    text-align: left;
+}
+
+tbody tr {
+    background: #f8f9fa;
+    border-radius: 12px;
+    transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+tbody tr:hover {
+    background: #f0f4ff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+tbody td {
+    padding: 20px 16px;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+.health-strong {
+    color: blue;
+}
+
+.health-weak {
+    color: orange;
+}
+
+/* Profit Display */
+.profit-display {
+    background: #f0f9ff;
+    color: #1a73e8;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #d2e3fc;
+    text-align: center;
+    min-width: 110px;
+    cursor: default;
+    user-select: none;
+}
+
+.profit-display:hover {
+    background: #e3f2fd;
+}
+
+/* Sell Inputs & Button */
+td input[type="number"] {
+    width: 90px;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color 0.22s, box-shadow 0.22s;
+}
+
+td input[type="number"]:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+td button {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+td button:hover {
+    background: #1557b0;
+    transform: translateY(-1px);
+}
+
+/* Accordion / Directory style for super categories */
+.accordion {
+    margin-top: 32px;
+}
+
+.accordion-item {
+    margin-bottom: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.accordion-header {
+    background: #f8f9fa;
+    padding: 16px 24px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #000;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.accordion-header:hover {
+    background: #f0f4ff;
+}
+
+.accordion-header::after {
+    content: '▼';
+    font-size: 14px;
+    transition: transform 0.3s;
+}
+
+.accordion-header.active::after {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    display: none;
+    padding: 20px;
+}
+
+.accordion-content.active {
+    display: block;
+}
+
+/* Table inside accordion */
+.accordion-content table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+.accordion-content thead th {
+    font-size: 13px;
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.accordion-content tbody tr {
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+.accordion-content tbody td {
+    padding: 14px 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 32px 16px;
+    }
+
+    form {
+        padding: 40px 28px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    h1 {
+        font-size: 2.6rem;
+    }
+
+    thead tr {
+        display: none;
+    }
+
+    tr {
+        display: block;
+        margin-bottom: 32px;
+        border-radius: 12px;
+    }
+
+    td {
+        display: block;
+        text-align: right;
+        position: relative;
+        padding: 16px 20px;
+        border-bottom: 1px solid #eee;
+    }
+
+    td:last-child {
+        border-bottom: none;
+    }
+
+    td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 20px;
+        font-weight: 600;
+        color: #5f6368;
+        text-align: left;
+    }
+}
+

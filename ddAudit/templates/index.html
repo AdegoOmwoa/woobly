@@ -1,0 +1,63 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duka Audit - Add Item</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <h1>Add New Item</h1>
+    <form id="add-form">
+        <div class="form-row">
+            <div class="form-floating-group">
+                <input id="super_category" type="text" placeholder=" " required>
+                <label for="super_category">Super Category (e.g., Drinks)</label>
+            </div>
+            <div class="form-floating-group">
+                <input id="category" type="text" placeholder=" " required>
+                <label for="category">Category (e.g., Energy Drinks)</label>
+            </div>
+            <div class="form-floating-group">
+                <input id="subcategory" type="text" placeholder=" " required>
+                <label for="subcategory">Subcategory / Brand (e.g., Predator)</label>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-floating-group">
+                <input id="bales_count" type="number" min="0" placeholder=" ">
+                <label for="bales_count">Bales Count</label>
+            </div>
+            <div class="form-floating-group">
+                <input id="units_per_bale" type="number" min="1" placeholder=" " required>
+                <label for="units_per_bale">Units per Bale</label>
+            </div>
+            <div class="form-floating-group">
+                <input id="units_count" type="number" min="0" placeholder=" ">
+                <label for="units_count">Loose Units Count</label>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-floating-group">
+                <input id="bale_cost" type="number" step="0.01" placeholder=" " required>
+                <label for="bale_cost">Bale Cost (total for one bale - KSh)</label>
+            </div>
+            <div class="form-floating-group">
+                <input id="selling_price" type="number" step="0.01" placeholder=" " required>
+                <label for="selling_price">Selling Price per Unit (KSh)</label>
+            </div>
+            <div class="form-floating-group">
+                <input id="retail_bale_price" type="number" step="0.01" placeholder=" ">
+                <label for="retail_bale_price">Retail Bale Price (full bale sale - KSh)</label>
+            </div>
+        </div>
+        <button type="button" onclick="addItem()">Add Item</button>
+    </form>
+    <a href="/display">Go to Display Page</a>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
